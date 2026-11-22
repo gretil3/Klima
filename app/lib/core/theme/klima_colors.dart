@@ -197,3 +197,58 @@ final class SpiritPalette {
     return null;
   }
 }
+
+/// Palet faset emblem heksagon low-poly (6 segitiga dari pusat, urut searah jarum
+/// jam mulai kanan-atas). Sumber: Hex emblem 36:325..36:365 (SVG fill per segitiga).
+/// Lima faset memakai token gradasi; yang lain ([KlimaHexPalette.lime] faset 6,
+/// [mint] faset 1 dan 6, [deep] faset 5 dan 6) hanya ada di emblem, nilainya persis
+/// dari Figma.
+final class KlimaHexPalette {
+  const KlimaHexPalette({required this.facets, required this.icon});
+
+  /// Tepat 6 warna, urutan segitiga: kanan-atas, kanan, kanan-bawah, kiri-bawah,
+  /// kiri, kiri-atas.
+  final List<Color> facets;
+
+  /// Warna ikon di tengah emblem.
+  final Color icon;
+
+  /// Lime, ikon forest. Emblem 36:325 (32) dan 36:365 (48).
+  static const KlimaHexPalette lime = KlimaHexPalette(
+    facets: [
+      KlimaColors.limeFacet1,
+      KlimaColors.limeFacet2,
+      KlimaColors.limeFacet3,
+      KlimaColors.limeFacet4,
+      KlimaColors.limeFacet5,
+      Color(0xFFB0EA4C),
+    ],
+    icon: KlimaColors.forest,
+  );
+
+  /// Mint, ikon forest. Emblem 36:335 (40).
+  static const KlimaHexPalette mint = KlimaHexPalette(
+    facets: [
+      Color(0xFFE3F1E6),
+      KlimaColors.mintShard2,
+      KlimaColors.mintShard3,
+      KlimaColors.mintShard4,
+      KlimaColors.mintShard5,
+      Color(0xFFB5DCC3),
+    ],
+    icon: KlimaColors.forest,
+  );
+
+  /// Hijau tua, ikon lime. Emblem 36:345 (48) dan 36:355 (52).
+  static const KlimaHexPalette deep = KlimaHexPalette(
+    facets: [
+      KlimaColors.deepGreen1,
+      KlimaColors.deepGreen2,
+      KlimaColors.deepGreen3,
+      KlimaColors.deepGreen4,
+      Color(0xFF0E5A37),
+      Color(0xFF176C44),
+    ],
+    icon: KlimaColors.lime,
+  );
+}

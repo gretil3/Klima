@@ -35,7 +35,18 @@ abstract final class KlimaIcons {
   static const IconData gearSix = IconData(0xe272, fontFamily: fontFamily);
 
   // Status dan info
+  static const IconData check = IconData(0xe182, fontFamily: fontFamily);
   static const IconData checkCircle = IconData(0xe184, fontFamily: fontFamily);
+  static const IconData sealCheck = IconData(0xe606, fontFamily: fontFamily);
+  static const IconData clock = IconData(0xe19a, fontFamily: fontFamily);
+  static const IconData warning = IconData(0xe4e0, fontFamily: fontFamily);
+  static const IconData sparkle = IconData(0xe6a2, fontFamily: fontFamily);
+
+  // Peran dan kategori (Figma 36:288, emblem 36:325..36:365)
+  static const IconData train = IconData(0xe496, fontFamily: fontFamily);
+  static const IconData recycle = IconData(0xe75a, fontFamily: fontFamily);
+  static const IconData plant = IconData(0xebae, fontFamily: fontFamily);
+  static const IconData waves = IconData(0xe6de, fontFamily: fontFamily);
   static const IconData calendarBlank = IconData(
     0xe10a,
     fontFamily: fontFamily,

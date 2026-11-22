@@ -122,4 +122,35 @@ abstract final class KlimaTypography {
     fontWeight: FontWeight.w900,
     height: lineHeight,
   );
+
+  /// 12/800. Tag peran (Identity) 36:291 "Commuter". Satu-satunya label 12 yang
+  /// tidak 900; tag lain memakai [caption] 12/900.
+  static const TextStyle label12ExtraBold = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    fontWeight: FontWeight.w800,
+    height: lineHeight,
+  );
+
+  // ---- Angka tanggal ----
+  // Tinggi baris rapat 105% (Figma: 20 -> 21, 24 -> 25.2). Bulan memakai [caption].
+
+  /// Tinggi baris angka tanggal.
+  static const double dateLineHeight = 1.05;
+
+  /// 20/900. Date tile 36:307 ("31").
+  static const TextStyle dateDay = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 20,
+    fontWeight: FontWeight.w900,
+    height: dateLineHeight,
+  );
+
+  /// 24/900. Ticket date strip 36:317 ("07").
+  static const TextStyle dateDayLarge = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 24,
+    fontWeight: FontWeight.w900,
+    height: dateLineHeight,
+  );
 }

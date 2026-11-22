@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/assets/klima_assets.dart';
 import '../core/theme/theme.dart';
-import '../core/widgets/buttons/buttons.dart';
+import '../core/widgets/widgets.dart';
 
 void main() => runApp(const TokenPreviewApp());
 
@@ -42,6 +42,7 @@ class TokenPreviewPage extends StatelessWidget {
           ),
           children: const [
             _Intro(),
+            _ElementSection(),
             _ButtonSection(),
             _ColourSection(),
             _RampSection(),
@@ -136,7 +137,7 @@ class _Intro extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Klima', style: _ink(KlimaTypography.display)),
-        Text('Token desain · langkah 4', style: _ink(KlimaTypography.title)),
+        Text('Token desain · langkah 5', style: _ink(KlimaTypography.title)),
         const SizedBox(height: KlimaSpacing.sm),
         Container(
           padding: const EdgeInsets.all(KlimaSpacing.sm),
@@ -1300,6 +1301,129 @@ class _ButtonSectionState extends State<_ButtonSection> {
           KlimaTextButton(
             label: 'Aku sudah punya akun',
             onPressed: () => _tap('Aku sudah punya akun'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- tags + elements
+
+/// Bukti langkah 5: tag dan elemen kecil dari Figma 36:251 dan 36:298, disusun
+/// seperti specimen. Bingkai forest = konteks "di atas kartu gelap".
+class _ElementSection extends StatelessWidget {
+  const _ElementSection();
+
+  Widget _label(String text) => Padding(
+    padding: const EdgeInsets.only(
+      top: KlimaSpacing.lg,
+      bottom: KlimaSpacing.xs,
+    ),
+    child: Text(text, style: _ink(KlimaTypography.meta, KlimaColors.greenSoft)),
+  );
+
+  Widget _onDark(Widget child) => Container(
+    padding: const EdgeInsets.all(6),
+    decoration: const BoxDecoration(
+      color: KlimaColors.forest,
+      borderRadius: KlimaRadii.pillAll,
+    ),
+    child: child,
+  );
+
+  Widget _row(List<Widget> children) => Wrap(
+    spacing: KlimaSpacing.md,
+    runSpacing: KlimaSpacing.sm,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: children,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return _Section(
+      title: 'Tag dan elemen',
+      node: '36:251 · 36:298',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _label('Status · 12/900 · pill (36:258..36:266)'),
+          _row([
+            const KlimaStatusTag(label: 'Segera', tone: KlimaStatusTone.urgent),
+            const KlimaStatusTag(label: 'Mulai 2 hari lagi'),
+            _onDark(
+              const KlimaStatusTag(
+                label: 'Mulai 9 hari lagi',
+                tone: KlimaStatusTone.onDark,
+              ),
+            ),
+          ]),
+          _label('Category · 12/900 · pill (36:275..36:279)'),
+          _row([
+            const KlimaCategoryTag(label: 'Tanam pohon'),
+            const KlimaCategoryTag(label: 'Relawan bencana'),
+            _onDark(
+              const KlimaCategoryTag.highlight(label: 'Cocok untuk kamu'),
+            ),
+          ]),
+          _label(
+            'Identity · peran · terverifikasi · placeholder (36:288..36:296)',
+          ),
+          _row(const [
+            KlimaRoleTag(label: 'Commuter', icon: KlimaIcons.train),
+            KlimaVerifiedTag(label: 'Raka & Kiki check-in'),
+            KlimaPlaceholderTag(label: 'tagline menyusul'),
+          ]),
+          _label('Date tile · 46×50 · r12 (36:305, 36:308)'),
+          _row([
+            KlimaDateTile(date: DateTime(2026, 10, 31)),
+            KlimaDateTile(date: DateTime(2026, 11, 7)),
+          ]),
+          _label('Ticket date strip · 64w · lime / mint (36:315, 36:318)'),
+          _row([
+            KlimaTicketDateStrip(date: DateTime(2026, 11, 7)),
+            KlimaTicketDateStrip(
+              date: DateTime(2026, 11, 14),
+              highlighted: false,
+            ),
+          ]),
+          _label('Hex emblem · 32 / 40 / 48 / 52 (36:325..36:365)'),
+          _row(const [
+            KlimaHexEmblem(icon: KlimaIcons.recycle, size: 32),
+            KlimaHexEmblem(
+              icon: KlimaIcons.waves,
+              size: 40,
+              palette: KlimaHexPalette.mint,
+            ),
+            KlimaHexEmblem(
+              icon: KlimaIcons.plant,
+              size: 48,
+              palette: KlimaHexPalette.deep,
+            ),
+            KlimaHexEmblem(
+              icon: KlimaIcons.check,
+              size: 52,
+              palette: KlimaHexPalette.deep,
+            ),
+            KlimaHexEmblem(icon: KlimaIcons.train, size: 48),
+          ]),
+          _label('Spirit stack · 32 · overlap 8 (36:379)'),
+          // Bingkai putih r14 + padding 10 = konteks specimen Figma.
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: const BoxDecoration(
+              color: KlimaColors.surface,
+              borderRadius: BorderRadius.all(Radius.circular(14)),
+            ),
+            child: const KlimaSpiritStack(
+              spirits: [
+                SpiritPalette.lebah,
+                SpiritPalette.penyu,
+                SpiritPalette.mangrove,
+              ],
+              extraCount: 34,
+              names: 'Dinda, Bima',
+            ),
           ),
         ],
       ),
