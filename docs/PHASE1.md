@@ -1,5 +1,9 @@
 # Phase 1: design system dan rangka navigasi
 
+> **Status: SELESAI (22 November 2026).** Semua 12 langkah (0-11) terbukti.
+> Ringkasan, keputusan, utang teknis, dan mini-pelajaran:
+> [PHASE1-ringkasan.md](PHASE1-ringkasan.md).
+
 Tujuan: tampilan Klima mulai terlihat di Chrome (390 x 844), dengan komponen yang cocok dengan Figma dan navigasi antar layar kosong yang berfungsi. Belum ada data asli dan belum ada fitur Firebase baru.
 
 Cara tes: Chrome saja (belum ada kabel USB ke HP). Bandingkan dengan gambar di `design/reference/`.
@@ -34,3 +38,9 @@ Buka PowerShell baru, lalu:
     flutter run -d chrome
 
 Tekan **F12**, buka device toolbar, atur ukuran **390 x 844**. Tekan `r` untuk hot reload dan `q` untuk berhenti.
+
+Alat pengembang (hanya mode debug):
+- Galeri komponen: Profil -> "Galeri komponen (dev)" atau alamat `#/gallery`.
+- Cek Firebase: Profil -> "Cek Firebase (dev)" atau alamat `#/dev/firebase-check`.
+- Pratinjau token: `flutter run -d chrome -t lib/dev/token_preview.dart`.
+- Semua tes: `flutter test`. Pemeriksaan kode: `flutter analyze`.
