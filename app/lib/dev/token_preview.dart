@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/assets/klima_assets.dart';
 import '../core/theme/theme.dart';
+import '../core/widgets/buttons/buttons.dart';
 
 void main() => runApp(const TokenPreviewApp());
 
@@ -41,6 +42,7 @@ class TokenPreviewPage extends StatelessWidget {
           ),
           children: const [
             _Intro(),
+            _ButtonSection(),
             _ColourSection(),
             _RampSection(),
             _SpiritSection(),
@@ -134,7 +136,7 @@ class _Intro extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Klima', style: _ink(KlimaTypography.display)),
-        Text('Token desain · langkah 3', style: _ink(KlimaTypography.title)),
+        Text('Token desain · langkah 4', style: _ink(KlimaTypography.title)),
         const SizedBox(height: KlimaSpacing.sm),
         Container(
           padding: const EdgeInsets.all(KlimaSpacing.sm),
@@ -1099,6 +1101,205 @@ class _ComboSection extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- buttons
+
+/// Bukti langkah 4: 8 tombol dari Figma 36:151 dengan susunan seperti specimen,
+/// plus keadaan nonaktif dan loading. Teks "Terakhir ditekan" membuktikan
+/// onPressed benar-benar terpanggil.
+class _ButtonSection extends StatefulWidget {
+  const _ButtonSection();
+
+  @override
+  State<_ButtonSection> createState() => _ButtonSectionState();
+}
+
+class _ButtonSectionState extends State<_ButtonSection> {
+  String _last = '-';
+  bool _loading = false;
+  final Set<String> _filters = {'Semua'};
+
+  void _tap(String name) => setState(() => _last = name);
+
+  Future<void> _fakeLoad() async {
+    setState(() => _loading = true);
+    await Future<void>.delayed(const Duration(seconds: 2));
+    if (mounted) setState(() => _loading = false);
+  }
+
+  Widget _label(String text) => Padding(
+    padding: const EdgeInsets.only(
+      top: KlimaSpacing.lg,
+      bottom: KlimaSpacing.xs,
+    ),
+    child: Text(text, style: _ink(KlimaTypography.meta, KlimaColors.greenSoft)),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    const gap = SizedBox(height: KlimaSpacing.md);
+    return _Section(
+      title: 'Tombol',
+      node: '36:151',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(KlimaSpacing.sm),
+            decoration: const BoxDecoration(
+              color: KlimaColors.limeTint,
+              borderRadius: KlimaRadii.tileAll,
+            ),
+            child: Text(
+              'Terakhir ditekan: $_last',
+              style: _ink(KlimaTypography.meta),
+            ),
+          ),
+          _label('Primary · 56h · r18 · 4px (36:158, 36:161)'),
+          KlimaPrimaryButton(
+            label: 'Gabung event',
+            onPressed: () => _tap('Gabung event'),
+          ),
+          gap,
+          KlimaPrimaryButton(
+            label: 'Bagikan ke Story',
+            icon: KlimaIcons.instagramLogo,
+            onPressed: () => _tap('Bagikan ke Story'),
+          ),
+          gap,
+          KlimaPrimaryButton(
+            label: 'Coba loading 2 detik',
+            loading: _loading,
+            onPressed: _fakeLoad,
+          ),
+          gap,
+          const KlimaPrimaryButton(label: 'Nonaktif', onPressed: null),
+          _label('Secondary · 56h · garis 2px (36:170, 36:173)'),
+          KlimaSecondaryButton(
+            label: 'Kembali ke Beranda',
+            onPressed: () => _tap('Kembali ke Beranda'),
+          ),
+          gap,
+          KlimaSecondaryButton(
+            label: 'Kamu ikut · tiket di Beranda',
+            icon: KlimaIcons.checkCircle,
+            onPressed: () => _tap('Kamu ikut'),
+          ),
+          _label('Share action · 50h · 3px (36:182, 36:186)'),
+          Row(
+            children: [
+              Expanded(
+                child: KlimaShareButton(
+                  label: 'Simpan',
+                  icon: KlimaIcons.downloadSimple,
+                  onPressed: () => _tap('Simpan'),
+                ),
+              ),
+              const SizedBox(width: KlimaSpacing.md),
+              Expanded(
+                child: KlimaShareButton(
+                  label: 'Salin tautan',
+                  icon: KlimaIcons.link,
+                  onPressed: () => _tap('Salin tautan'),
+                ),
+              ),
+            ],
+          ),
+          _label('Icon button · 44 · forest / spirit (36:194..36:209)'),
+          Wrap(
+            spacing: KlimaSpacing.md,
+            runSpacing: KlimaSpacing.md,
+            children: [
+              for (final (icon, name, spirit) in const [
+                (KlimaIcons.caretLeft, 'Kembali', false),
+                (KlimaIcons.x, 'Tutup', false),
+                (KlimaIcons.caretRight, 'Lanjut', false),
+                (KlimaIcons.export, 'Bagikan', true),
+                (KlimaIcons.calendarBlank, 'Agenda', true),
+                (KlimaIcons.gearSix, 'Pengaturan', true),
+              ])
+                KlimaIconButton(
+                  icon: icon,
+                  semanticLabel: name,
+                  spirit: spirit,
+                  onPressed: () => _tap(name),
+                ),
+            ],
+          ),
+          _label('Pill action · 44h (36:216, 36:220)'),
+          Wrap(
+            spacing: KlimaSpacing.md,
+            runSpacing: KlimaSpacing.md,
+            children: [
+              KlimaPillButton.ink(
+                label: 'Read more detail',
+                trailingIcon: KlimaIcons.arrowRight,
+                onPressed: () => _tap('Read more detail'),
+              ),
+              KlimaPillButton.spirit(
+                label: 'Anak Sudirman',
+                leadingIcon: KlimaIcons.mapPin,
+                onPressed: () => _tap('Anak Sudirman'),
+              ),
+            ],
+          ),
+          _label('Filter chip · 44h · on / off (36:228..36:232)'),
+          Wrap(
+            spacing: KlimaSpacing.md,
+            runSpacing: KlimaSpacing.md,
+            children: [
+              for (final name in const [
+                'Semua',
+                'Tanam pohon',
+                'Relawan bencana',
+              ])
+                KlimaFilterChip(
+                  label: name,
+                  selected: _filters.contains(name),
+                  onSelected: (on) => setState(() {
+                    on ? _filters.add(name) : _filters.remove(name);
+                    _last = '$name: ${on ? 'on' : 'off'}';
+                  }),
+                ),
+            ],
+          ),
+          _label('Round action · 52 / 44 · lime (36:238)'),
+          // Wadah ini hanya peraga (forest, r18, padding 12, jarak 16) seperti Figma.
+          Container(
+            padding: const EdgeInsets.all(KlimaSpacing.sm),
+            decoration: const BoxDecoration(
+              color: KlimaColors.forest,
+              borderRadius: KlimaRadii.cardAll,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                KlimaRoundButton(
+                  icon: KlimaIcons.qrCode,
+                  semanticLabel: 'Check-in QR',
+                  onPressed: () => _tap('QR'),
+                ),
+                const SizedBox(width: KlimaSpacing.md),
+                KlimaRoundButton(
+                  icon: KlimaIcons.arrowRight,
+                  semanticLabel: 'Lanjut',
+                  size: KlimaRoundButtonSize.small,
+                  onPressed: () => _tap('Panah'),
+                ),
+              ],
+            ),
+          ),
+          _label('Text button · 44h (36:249)'),
+          KlimaTextButton(
+            label: 'Aku sudah punya akun',
+            onPressed: () => _tap('Aku sudah punya akun'),
           ),
         ],
       ),

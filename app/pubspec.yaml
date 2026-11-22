@@ -106,3 +106,9 @@ flutter:
           weight: 800
         - asset: assets/fonts/Nunito-Black.ttf
           weight: 900
+    # Ikon Phosphor Bold (@phosphor-icons/web 2.1.2, lisensi MIT:
+    # assets/fonts/Phosphor-LICENSE.txt). Dipakai lewat KlimaIcons. Build rilis
+    # memangkas font ini sampai hanya berisi ikon yang dipakai.
+    - family: PhosphorBold
+      fonts:
+        - asset: assets/fonts/Phosphor-Bold.ttf

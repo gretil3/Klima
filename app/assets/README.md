@@ -9,6 +9,7 @@ File ini tidak ikut dibundel ke app (hanya folder yang terdaftar di `pubspec.yam
 | `mascots/` | 7 mascot spirit (low-poly) | Tim Klima B4-1: Kevin dan ketua tim, dibantu alat AI | Milik tim Klima |
 | `illustrations/` | `hero.png`, ilustrasi layar Selamat datang | Tim Klima B4-1: Kevin dan ketua tim, dibantu alat AI | Milik tim Klima |
 | `fonts/` | Nunito 700/800/900 | The Nunito Project Authors (Google Fonts v32) | SIL OFL 1.1, lihat `fonts/OFL.txt` |
+| `fonts/Phosphor-Bold.ttf` | Ikon Phosphor Bold (@phosphor-icons/web 2.1.2) | Phosphor Icons | MIT, lihat `fonts/Phosphor-LICENSE.txt` |
 
 Sumber gambar: Figma `LzPq3LvBrqzZWlxXMsCNAS`, halaman Assets (4:3). Diambil sebagai
 gambar asli yang diunggah ke Figma (bukan screenshot), jadi latar mascot tetap transparan.

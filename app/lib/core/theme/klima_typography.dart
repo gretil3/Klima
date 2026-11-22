@@ -85,4 +85,41 @@ abstract final class KlimaTypography {
     height: lineHeight,
     letterSpacing: 1,
   );
+
+  // ---- Label komponen ----
+  // Label tombol di Figma (section 36:151) memakai ukuran di luar skala 42:282,
+  // semuanya 900. Keputusan tim 2026-11-22: ikuti Figma persis lewat token ini,
+  // 8 gaya di atas tidak diubah. Label 17/900 (Primary 36:160) = [section].
+
+  /// 16/900. Secondary 36:172, 36:177.
+  static const TextStyle label16 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16,
+    fontWeight: FontWeight.w900,
+    height: lineHeight,
+  );
+
+  /// 15/900. Share action 36:185, 36:189; Text button 36:250.
+  static const TextStyle label15 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 15,
+    fontWeight: FontWeight.w900,
+    height: lineHeight,
+  );
+
+  /// 14/900. Filter chip 36:229..36:233; Pill action terang 36:223.
+  static const TextStyle label14 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    fontWeight: FontWeight.w900,
+    height: lineHeight,
+  );
+
+  /// 13/900. Pill action gelap 36:217.
+  static const TextStyle label13 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 13,
+    fontWeight: FontWeight.w900,
+    height: lineHeight,
+  );
 }
