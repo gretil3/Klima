@@ -32,6 +32,8 @@ class KlimaPressable extends StatefulWidget {
     this.foreground = KlimaColors.forest,
     this.semanticLabel,
     this.selected,
+    this.autofocus = false,
+    this.focusNode,
   });
 
   /// null = nonaktif.
@@ -61,6 +63,13 @@ class KlimaPressable extends StatefulWidget {
 
   /// Untuk tombol yang bisa dipilih (Filter chip); null = bukan tombol pilihan.
   final bool? selected;
+
+  /// true = langsung menerima fokus keyboard saat muncul (mis. tab aktif ketika
+  /// navbar dial dibuka).
+  final bool autofocus;
+
+  /// Untuk memindahkan fokus dari luar (mis. ke tab aktif saat dial dibuka).
+  final FocusNode? focusNode;
 
   static const Duration pressDuration = Duration(milliseconds: 90);
   static const double disabledOpacity = 0.45;
@@ -197,6 +206,8 @@ class _KlimaPressableState extends State<KlimaPressable> {
       onTap: _enabled ? _activate : null,
       child: FocusableActionDetector(
         enabled: _enabled,
+        autofocus: widget.autofocus,
+        focusNode: widget.focusNode,
         mouseCursor: _enabled
             ? SystemMouseCursors.click
             : SystemMouseCursors.basic,

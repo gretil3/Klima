@@ -50,6 +50,9 @@ abstract final class KlimaColors {
   /// Jalur progres (slot) di atas kartu gelap; isinya [lime]. Event hero 38:272.
   static const Color trackOnDark = Color(0xFF1F5A3B);
 
+  /// Lapisan penutup layar saat navbar dial terbuka: forest 35%. Scrim 45:274.
+  static const Color scrim = Color(0x59043C20);
+
   // ---- Gradasi pendukung (41:195, 41:207, 41:219), urut terang ke gelap ----
 
   /// Figma "Mint shards" 41:196..41:204.

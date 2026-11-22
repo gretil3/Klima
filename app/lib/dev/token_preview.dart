@@ -42,6 +42,7 @@ class TokenPreviewPage extends StatelessWidget {
           ),
           children: const [
             _Intro(),
+            _DialSection(),
             _HeaderSection(),
             _ElementSection(),
             _ButtonSection(),
@@ -138,7 +139,7 @@ class _Intro extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Klima', style: _ink(KlimaTypography.display)),
-        Text('Token desain · langkah 6', style: _ink(KlimaTypography.title)),
+        Text('Token desain · langkah 7', style: _ink(KlimaTypography.title)),
         const SizedBox(height: KlimaSpacing.sm),
         Container(
           padding: const EdgeInsets.all(KlimaSpacing.sm),
@@ -1517,6 +1518,97 @@ class _HeaderSectionState extends State<_HeaderSection> {
           Text(
             'Tekan tombol kembali untuk berganti langkah 1 / 2.',
             style: _ink(KlimaTypography.caption, KlimaColors.greenSoft),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- dial
+
+/// Bukti langkah 7: navbar dial di dalam "HP mini" setinggi 520 (layar asli 844),
+/// dengan layar palsu yang berganti sesuai tab. Buka dial, pilih tab, tutup lewat
+/// x / scrim / Esc. Di bawahnya 4 varian dial tertutup (Figma 36:431..36:449).
+class _DialSection extends StatefulWidget {
+  const _DialSection();
+
+  @override
+  State<_DialSection> createState() => _DialSectionState();
+}
+
+class _DialSectionState extends State<_DialSection> {
+  KlimaTab _tab = KlimaTab.beranda;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Section(
+      title: 'Navbar dial',
+      node: '36:427 · 36:455 · 45:151',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Ketuk dial di bawah layar mini untuk membuka. Tab aktif: ${_tab.label}',
+            style: _ink(KlimaTypography.meta, KlimaColors.greenSoft),
+          ),
+          const SizedBox(height: KlimaSpacing.xs),
+          ClipRRect(
+            borderRadius: KlimaRadii.heroAll,
+            child: Container(
+              height: 520,
+              decoration: BoxDecoration(
+                color: KlimaColors.mintGround,
+                border: Border.all(color: KlimaColors.mintShard4),
+                borderRadius: KlimaRadii.heroAll,
+              ),
+              child: KlimaDialScaffold(
+                current: _tab,
+                onSelected: (t) => setState(() => _tab = t),
+                body: Padding(
+                  padding: const EdgeInsets.all(KlimaLayout.sideMargin),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      KlimaMainHeader(title: _tab.label),
+                      const SizedBox(height: KlimaSpacing.md),
+                      for (var i = 0; i < 3; i++)
+                        Container(
+                          height: 72,
+                          margin: const EdgeInsets.only(
+                            bottom: KlimaSpacing.sm,
+                          ),
+                          decoration: const BoxDecoration(
+                            color: KlimaColors.surface,
+                            borderRadius: KlimaRadii.cardAll,
+                            boxShadow: KlimaShadows.card,
+                          ),
+                          alignment: Alignment.centerLeft,
+                          padding: const EdgeInsets.all(KlimaSpacing.md),
+                          child: Text(
+                            'Isi layar ${_tab.label} #${i + 1}',
+                            style: _ink(KlimaTypography.body),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: KlimaSpacing.md),
+          Text(
+            'Dial tertutup · 112×60 (36:431..36:449)',
+            style: _ink(KlimaTypography.meta, KlimaColors.greenSoft),
+          ),
+          const SizedBox(height: KlimaSpacing.xs),
+          Wrap(
+            spacing: KlimaSpacing.md,
+            runSpacing: KlimaSpacing.md,
+            children: [
+              for (final t in KlimaTab.values)
+                KlimaDialHandle(tab: t, onPressed: () {}),
+            ],
           ),
         ],
       ),

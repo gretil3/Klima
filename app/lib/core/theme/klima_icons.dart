@@ -16,6 +16,7 @@ abstract final class KlimaIcons {
 
   // Navigasi
   static const IconData caretLeft = IconData(0xe138, fontFamily: fontFamily);
+  static const IconData caretUp = IconData(0xe13c, fontFamily: fontFamily);
   static const IconData caretRight = IconData(0xe13a, fontFamily: fontFamily);
   static const IconData arrowRight = IconData(0xe06c, fontFamily: fontFamily);
   static const IconData x = IconData(0xe4f6, fontFamily: fontFamily);
@@ -41,6 +42,12 @@ abstract final class KlimaIcons {
   static const IconData clock = IconData(0xe19a, fontFamily: fontFamily);
   static const IconData warning = IconData(0xe4e0, fontFamily: fontFamily);
   static const IconData sparkle = IconData(0xe6a2, fontFamily: fontFamily);
+
+  // Tab navbar dial (Figma 36:431..36:449)
+  static const IconData house = IconData(0xe2c2, fontFamily: fontFamily);
+  static const IconData flag = IconData(0xe244, fontFamily: fontFamily);
+  static const IconData usersThree = IconData(0xe68e, fontFamily: fontFamily);
+  static const IconData user = IconData(0xe4c2, fontFamily: fontFamily);
 
   // Peran dan kategori (Figma 36:288, emblem 36:325..36:365)
   static const IconData train = IconData(0xe496, fontFamily: fontFamily);

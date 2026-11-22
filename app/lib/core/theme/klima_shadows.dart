@@ -40,6 +40,17 @@ abstract final class KlimaShadows {
     ),
   ];
 
+  /// 3px lime, untuk tab aktif di navbar dial terbuka ("active = ink + lime").
+  /// Dipakai di: Dial item aktif 36:463.
+  static const List<BoxShadow> dialActive = [
+    BoxShadow(
+      color: KlimaColors.lime,
+      offset: Offset(3, 3),
+      blurRadius: 0,
+      spreadRadius: 0,
+    ),
+  ];
+
   /// 3px warna tinta spirit. Spesimen 42:343 ("3 spirit", contoh Kepik #4a2640).
   /// Dipakai di: Icon button 36:203, Pill action 36:220. Isi [ink] dengan `SpiritPalette.ink`.
   static List<BoxShadow> spirit(Color ink) => [
