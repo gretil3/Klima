@@ -33,6 +33,14 @@ Sumber kebenaran desain adalah **Figma**. Folder ini hanya berisi gambar acuan u
 | `screens/04-dial-open-states.png` | Navbar bulat terbuka di tiap tab |
 | `screens/05-joined-states.png` | Detail event setelah bergabung |
 | `assets/00-assets-page-overview.png` | Halaman Assets: mascot, palet, tipografi, layout, ikon |
+| `components/01-buttons.png` | Section Buttons 36:151 utuh |
+| `components/02-tags-*.png` | Specimen Tags: status, category, identity (36:251) |
+| `components/03-*.png` | Date tile, ticket strip, hex emblem, spirit stack (36:298) |
+| `components/04-*.png` | Header main/sub/onboarding, dial tertutup/terbuka (36:389) |
+
+Acuan komponen juga disalin ke `app/assets/dev/figma/` untuk galeri `/gallery` (hanya
+mode debug). Salinan itu satu-satunya gambar acuan yang ikut app, dan harus dihapus
+sebelum rilis.
 
 Gambar di folder ini **tidak masuk ke aplikasi** (tidak didaftarkan di `pubspec.yaml`). Aset yang dipakai app ada di `app/assets/`.
 

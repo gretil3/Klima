@@ -2,6 +2,7 @@
 // Placeholder Phase 1. Aksi yang belum ada di Figma atau baru dibangun di Phase 2
 // sengaja nonaktif (onPressed null) supaya tidak terlihat "bisa" padahal belum.
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -128,6 +129,12 @@ class ProfileScreen extends StatelessWidget {
           label: 'Kartu bulanan',
           onTap: () => context.push(KlimaRoutes.monthlyCard),
         ),
+        // Khusus pengembangan: tidak muncul di build rilis.
+        if (kDebugMode)
+          (
+            label: 'Galeri komponen (dev)',
+            onTap: () => context.push(KlimaRoutes.gallery),
+          ),
       ],
     );
   }

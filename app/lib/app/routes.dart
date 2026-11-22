@@ -42,4 +42,8 @@ abstract final class KlimaRoutes {
 
   /// 13 Kartu check-in (34:190): `/check-in/<id>/kartu`.
   static String checkInCard(String id) => '${checkIn(id)}/kartu';
+
+  // ---- Khusus pengembangan (hanya ada di mode debug) ----
+  /// Galeri semua komponen berdampingan dengan acuan Figma.
+  static const String gallery = '/gallery';
 }

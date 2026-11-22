@@ -32,4 +32,10 @@ Ukuran tampil mascot terbesar di Figma adalah 160 x 160 (kartu Profil 32:101).
 - **Hero**: 1000 x 1000, buram, disimpan apa adanya. Di layar 390 x 466 artinya sekitar
   2,1x; untuk 3x penuh dibutuhkan sumber sekitar 1400 px.
 
+## Khusus pengembangan: `dev/figma/`
+
+Salinan acuan Figma (`design/reference/components/`, sekitar 156 KB) untuk galeri
+komponen di rute `/gallery` (hanya mode debug). **Hapus `assets/dev/figma/` dari
+`pubspec.yaml` sebelum rilis (Phase 6)** supaya tidak ikut ke app.
+
 Nama file = `SpiritPalette.id` (kepik, lebah, penyu, berang, mangrove, anggrek, bambu).

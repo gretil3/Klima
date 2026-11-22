@@ -17,10 +17,12 @@
 //
 // Urutan cabang shell HARUS sama dengan KlimaTab (beranda, event, circle, profil).
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/widgets.dart';
+import '../dev/gallery/component_gallery.dart';
 import '../features/details/detail_screens.dart';
 import '../features/onboarding/onboarding_screens.dart';
 import '../features/tabs/tab_screens.dart';
@@ -29,7 +31,13 @@ import 'routes.dart';
 
 /// Membuat router baru. Satu router per [KlimaApp] (bukan global) supaya tiap
 /// tes mulai dari keadaan bersih.
-GoRouter buildKlimaRouter({String initialLocation = KlimaRoutes.welcome}) {
+///
+/// [includeDevRoutes] (bawaan: mode debug) menambah /gallery. Build rilis tidak
+/// memuatnya sama sekali.
+GoRouter buildKlimaRouter({
+  String initialLocation = KlimaRoutes.welcome,
+  bool includeDevRoutes = kDebugMode,
+}) {
   final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
   return GoRouter(
@@ -62,6 +70,11 @@ GoRouter buildKlimaRouter({String initialLocation = KlimaRoutes.welcome}) {
         path: KlimaRoutes.agenda,
         builder: (context, state) => const AgendaScreen(),
       ),
+      if (includeDevRoutes)
+        GoRoute(
+          path: KlimaRoutes.gallery,
+          builder: (context, state) => const ComponentGalleryScreen(),
+        ),
       GoRoute(
         path: '/check-in/:id',
         builder: (context, state) =>
