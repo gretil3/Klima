@@ -54,6 +54,32 @@ Future<void> _open(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('label dial tanpa garis bawah walau dipasang di luar Scaffold', (
+    tester,
+  ) async {
+    // Seperti di router: dial di atas layar, tidak di dalam Scaffold/Material.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: KlimaTheme.light(),
+        home: KlimaDialScaffold(
+          current: KlimaTab.profil,
+          onSelected: (_) {},
+          body: const SizedBox.expand(),
+        ),
+      ),
+    );
+    final label = tester.widget<RichText>(
+      find
+          .descendant(
+            of: find.byType(KlimaDialHandle),
+            matching: find.byType(RichText),
+          )
+          .last,
+    );
+    expect(label.text.style?.decoration, isNot(TextDecoration.underline));
+    expect(label.text.style?.fontFamily, 'Nunito');
+  });
+
   testWidgets('tertutup: 112 x 60 di tengah bawah, tanpa scrim', (
     tester,
   ) async {

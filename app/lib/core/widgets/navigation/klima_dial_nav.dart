@@ -187,6 +187,16 @@ class KlimaDialNavState extends State<KlimaDialNav>
   @override
   Widget build(BuildContext context) {
     final inset = MediaQuery.paddingOf(context).bottom;
+    // Dial dipasang DI ATAS layar, di luar Scaffold, jadi tidak mewarisi gaya
+    // teks dari Material. Tanpa ini Flutter menampilkan garis bawah kuning
+    // (tanda "teks tanpa Material") di label dial.
+    return DefaultTextStyle(
+      style: Theme.of(context).textTheme.bodyMedium!,
+      child: _build(context, inset),
+    );
+  }
+
+  Widget _build(BuildContext context, double inset) {
     return PopScope(
       canPop: !isOpen,
       onPopInvokedWithResult: (didPop, _) {
