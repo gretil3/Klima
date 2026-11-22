@@ -42,6 +42,7 @@ class TokenPreviewPage extends StatelessWidget {
           ),
           children: const [
             _Intro(),
+            _HeaderSection(),
             _ElementSection(),
             _ButtonSection(),
             _ColourSection(),
@@ -137,7 +138,7 @@ class _Intro extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Klima', style: _ink(KlimaTypography.display)),
-        Text('Token desain · langkah 5', style: _ink(KlimaTypography.title)),
+        Text('Token desain · langkah 6', style: _ink(KlimaTypography.title)),
         const SizedBox(height: KlimaSpacing.sm),
         Container(
           padding: const EdgeInsets.all(KlimaSpacing.sm),
@@ -1424,6 +1425,98 @@ class _ElementSection extends StatelessWidget {
               extraCount: 34,
               names: 'Dinda, Bima',
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- headers
+
+/// Bukti langkah 6: header main, sub dan onboarding (Figma 36:389), selebar
+/// konten layar (390 - 2 x 16). Tombol di header memanggil onPressed sungguhan.
+class _HeaderSection extends StatefulWidget {
+  const _HeaderSection();
+
+  @override
+  State<_HeaderSection> createState() => _HeaderSectionState();
+}
+
+class _HeaderSectionState extends State<_HeaderSection> {
+  String _last = '-';
+  int _step = 1;
+
+  void _tap(String name) => setState(() => _last = name);
+
+  Widget _label(String text) => Padding(
+    padding: const EdgeInsets.only(
+      top: KlimaSpacing.lg,
+      bottom: KlimaSpacing.xs,
+    ),
+    child: Text(text, style: _ink(KlimaTypography.meta, KlimaColors.greenSoft)),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return _Section(
+      title: 'Header',
+      node: '36:389',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(KlimaSpacing.sm),
+            decoration: const BoxDecoration(
+              color: KlimaColors.limeTint,
+              borderRadius: KlimaRadii.tileAll,
+            ),
+            child: Text(
+              'Terakhir ditekan: $_last',
+              style: _ink(KlimaTypography.meta),
+            ),
+          ),
+          _label('Main · 44h · judul + sparkle + aksi (36:396)'),
+          KlimaMainHeader(
+            title: 'Event',
+            action: KlimaIconButton(
+              icon: KlimaIcons.calendarBlank,
+              semanticLabel: 'Agenda',
+              spirit: true,
+              onPressed: () => _tap('Agenda'),
+            ),
+          ),
+          _label('Main · dengan pill (layar Circle 31:272)'),
+          KlimaMainHeader(
+            title: 'Circle',
+            action: KlimaPillButton.spirit(
+              label: 'Anak Sudirman',
+              leadingIcon: KlimaIcons.mapPin,
+              onPressed: () => _tap('Anak Sudirman'),
+            ),
+          ),
+          _label('Sub · 44h · kembali + judul (36:406)'),
+          KlimaSubHeader(title: 'Agenda', onBack: () => _tap('Kembali')),
+          _label('Sub · tutup (layar Kartu bulanan 32:170)'),
+          KlimaSubHeader(
+            title: 'Kartu bulanan',
+            icon: KlimaIcons.x,
+            backLabel: 'Tutup',
+            onBack: () => _tap('Tutup'),
+          ),
+          _label('Onboarding · langkah $_step dari 2 (36:415, 36:421)'),
+          KlimaOnboardingHeader(
+            step: _step,
+            onBack: () => setState(() {
+              _step = _step == 1 ? 2 : 1;
+              _last = 'Kembali (onboarding)';
+            }),
+          ),
+          const SizedBox(height: KlimaSpacing.xs),
+          Text(
+            'Tekan tombol kembali untuk berganti langkah 1 / 2.',
+            style: _ink(KlimaTypography.caption, KlimaColors.greenSoft),
           ),
         ],
       ),
