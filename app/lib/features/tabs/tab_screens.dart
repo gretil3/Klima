@@ -130,11 +130,16 @@ class ProfileScreen extends StatelessWidget {
           onTap: () => context.push(KlimaRoutes.monthlyCard),
         ),
         // Khusus pengembangan: tidak muncul di build rilis.
-        if (kDebugMode)
+        if (kDebugMode) ...[
           (
             label: 'Galeri komponen (dev)',
             onTap: () => context.push(KlimaRoutes.gallery),
           ),
+          (
+            label: 'Cek Firebase (dev)',
+            onTap: () => context.push(KlimaRoutes.firebaseCheck),
+          ),
+        ],
       ],
     );
   }

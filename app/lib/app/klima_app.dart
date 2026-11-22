@@ -1,6 +1,5 @@
-// Akar aplikasi Klima: tema + router. Belum dipakai main.dart (main.dart masih
-// tes Firebase; dipindah ke rute dev di Phase 1 langkah 10). Untuk sekarang
-// dijalankan lewat lib/dev/shell_preview.dart.
+// Akar aplikasi Klima: tema + router. Dijalankan oleh lib/main.dart setelah
+// Firebase diinisialisasi.
 
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

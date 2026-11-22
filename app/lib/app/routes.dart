@@ -46,4 +46,7 @@ abstract final class KlimaRoutes {
   // ---- Khusus pengembangan (hanya ada di mode debug) ----
   /// Galeri semua komponen berdampingan dengan acuan Figma.
   static const String gallery = '/gallery';
+
+  /// 4 pemeriksaan koneksi Firebase (dulu isi main.dart).
+  static const String firebaseCheck = '/dev/firebase-check';
 }

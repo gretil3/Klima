@@ -22,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/widgets.dart';
+import '../dev/firebase_check/firebase_check_screen.dart';
 import '../dev/gallery/component_gallery.dart';
 import '../features/details/detail_screens.dart';
 import '../features/onboarding/onboarding_screens.dart';
@@ -32,8 +33,8 @@ import 'routes.dart';
 /// Membuat router baru. Satu router per [KlimaApp] (bukan global) supaya tiap
 /// tes mulai dari keadaan bersih.
 ///
-/// [includeDevRoutes] (bawaan: mode debug) menambah /gallery. Build rilis tidak
-/// memuatnya sama sekali.
+/// [includeDevRoutes] (bawaan: mode debug) menambah /gallery dan
+/// /dev/firebase-check. Build rilis tidak memuatnya sama sekali.
 GoRouter buildKlimaRouter({
   String initialLocation = KlimaRoutes.welcome,
   bool includeDevRoutes = kDebugMode,
@@ -70,11 +71,16 @@ GoRouter buildKlimaRouter({
         path: KlimaRoutes.agenda,
         builder: (context, state) => const AgendaScreen(),
       ),
-      if (includeDevRoutes)
+      if (includeDevRoutes) ...[
         GoRoute(
           path: KlimaRoutes.gallery,
           builder: (context, state) => const ComponentGalleryScreen(),
         ),
+        GoRoute(
+          path: KlimaRoutes.firebaseCheck,
+          builder: (context, state) => const FirebaseCheckScreen(),
+        ),
+      ],
       GoRoute(
         path: '/check-in/:id',
         builder: (context, state) =>

@@ -143,7 +143,7 @@ class _Intro extends StatelessWidget {
           ),
           child: Text(
             'Semua nilai di halaman ini dibaca dari konstanta di '
-            'lib/core/theme/. Komponen (tombol, tag, header, dial) ada di galeri: rute /gallery di lib/dev/shell_preview.dart.',
+            'lib/core/theme/. Komponen (tombol, tag, header, dial) ada di galeri: rute /gallery di app utama (lib/main.dart, mode debug).',
             style: _ink(KlimaTypography.meta),
           ),
         ),
