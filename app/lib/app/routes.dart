@@ -31,6 +31,9 @@ abstract final class KlimaRoutes {
   /// 05 Agenda (31:159), dari tombol kalender di Event.
   static const String agenda = '/agenda';
 
+  /// 02 Pilih peran dibuka lagi dari Profil ("Ganti peran").
+  static const String changeRole = '/profil/peran';
+
   /// 08 Kartu bulanan (32:152), dari menu Profil.
   static const String monthlyCard = '/profil/kartu-bulanan';
 
