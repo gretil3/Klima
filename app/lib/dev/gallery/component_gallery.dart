@@ -10,7 +10,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/placeholder_screen.dart';
+import '../../app/navigation.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 
