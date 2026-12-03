@@ -186,10 +186,16 @@ class KlimaVerifiedTag extends StatelessWidget {
         children: [
           const Icon(KlimaIcons.sealCheck, size: 14, color: KlimaColors.lime),
           const SizedBox(width: 5),
-          Text(
-            label,
-            maxLines: 1,
-            style: KlimaTypography.caption.copyWith(color: KlimaColors.surface),
+          // Nama panjang dipotong "..." kalau tag dibatasi lebarnya.
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: KlimaTypography.caption.copyWith(
+                color: KlimaColors.surface,
+              ),
+            ),
           ),
         ],
       ),
