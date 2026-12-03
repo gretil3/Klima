@@ -10,6 +10,7 @@
 //     /profil              07 Profil
 //   Sub-layar (navigator utama, MENUTUPI dial, seperti Figma):
 //     /agenda              05 Agenda
+//     /profil/peran        02 Pilih peran ("Ganti peran" dari Profil)
 //     /profil/kartu-bulanan 08 Kartu bulanan
 //     /event/:id           10/11 Detail event
 //     /check-in/:id        12 Check-in
@@ -24,10 +25,15 @@ import 'package:material_ui/material_ui.dart';
 import '../core/widgets/widgets.dart';
 import '../dev/firebase_check/firebase_check_screen.dart';
 import '../dev/gallery/component_gallery.dart';
-import '../features/details/detail_screens.dart';
+import '../features/agenda/agenda_screen.dart';
+import '../features/checkin/check_in_screens.dart';
+import '../features/circle/circle_screen.dart';
+import '../features/common/message_screen.dart';
+import '../features/events/event_detail_screen.dart';
+import '../features/events/event_list_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
-import '../features/tabs/tab_screens.dart';
-import 'placeholder_screen.dart';
+import '../features/profile/profile_screens.dart';
 import 'routes.dart';
 
 /// Membuat router baru. Satu router per [KlimaApp] (bukan global) supaya tiap
@@ -44,15 +50,11 @@ GoRouter buildKlimaRouter({
   return GoRouter(
     navigatorKey: rootKey,
     initialLocation: initialLocation,
-    errorBuilder: (context, state) => KlimaPlaceholderScreen(
-      number: '-',
+    errorBuilder: (context, state) => KlimaMessageScreen(
       title: 'Halaman tidak ditemukan',
-      figmaNode: '-',
-      header: const SubHeader(),
-      description: 'Alamat "${state.uri}" tidak ada.',
-      links: [
-        (label: 'Ke Beranda', onTap: () => context.go(KlimaRoutes.beranda)),
-      ],
+      message: 'Alamat "${state.uri}" tidak ada.',
+      actionLabel: 'Ke Beranda',
+      onAction: () => context.go(KlimaRoutes.beranda),
     ),
     routes: [
       GoRoute(
@@ -142,6 +144,12 @@ GoRouter buildKlimaRouter({
                 path: KlimaRoutes.profil,
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'peran',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const RoleScreen(changing: true),
+                  ),
                   GoRoute(
                     path: 'kartu-bulanan',
                     parentNavigatorKey: rootKey,

@@ -1,6 +1,6 @@
 # Phase 2: mockup yang bisa dioperasikan
 
-> **Status: BERJALAN (mulai 3 Desember 2026).** Langkah 0 selesai.
+> **Status: SELESAI (3 Desember 2026).** Hasil, keputusan, dan utang: [PHASE2-ringkasan.md](PHASE2-ringkasan.md).
 
 Tujuan: semua 13 layar Figma dibangun sesuai desain dan bisa dipakai dari awal
 sampai akhir (onboarding -> gabung event -> check-in -> kartu), memakai **data palsu
@@ -54,7 +54,7 @@ untuk kombinasi ini, dan pada 22 November batasnya sempat habis. Karena itu:
 | 1 | Tanggal data contoh | Relatif ke hari ini (supaya "Mulai 2 hari lagi" selalu benar), bukan tanggal persis Figma (Okt 2026) |
 | 3 | Ikon peran Recycler dan Gardener | Phosphor `recycle` dan `plant` (sudah dibundel) |
 | 3 | Warna galat | Tetap sementara `#BA1A1A`; hanya dipakai bila nama kosong |
-| 8 | Gambar QR | Paket `qr_flutter` (diajukan saat langkah 8) |
+| 8 | Gambar QR | Paket `qr_flutter` (diajukan saat langkah 8). **Dipakai: `qr`** (lebih kecil), lihat ringkasan |
 | 10 | "Ganti peran" | Membuka ulang layar Pilih peran, tersimpan di memori |
 
 ## Yang dicek manual oleh tim
