@@ -59,4 +59,44 @@ abstract final class KlimaIcons {
     fontFamily: fontFamily,
   );
   static const IconData mapPin = IconData(0xe316, fontFamily: fontFamily);
+
+  // ---- Phase 2: layar ----
+  // Peran dan kebiasaan (02 Pilih peran 29:36, Beranda 31:36)
+  static const IconData broom = IconData(0xec54, fontFamily: fontFamily);
+  static const IconData sun = IconData(0xe472, fontFamily: fontFamily);
+  static const IconData pintGlass = IconData(0xedd0, fontFamily: fontFamily);
+  static const IconData package = IconData(0xe390, fontFamily: fontFamily);
+  static const IconData tote = IconData(0xe494, fontFamily: fontFamily);
+  static const IconData tree = IconData(0xe6da, fontFamily: fontFamily);
+  static const IconData leaf = IconData(0xe2da, fontFamily: fontFamily);
+  static const IconData drop = IconData(0xe210, fontFamily: fontFamily);
+  static const IconData handHeart = IconData(0xe810, fontFamily: fontFamily);
+
+  // Detail event: Bawa, Tugas, Syarat (33:223, 33:328)
+  static const IconData sneaker = IconData(0xe80c, fontFamily: fontFamily);
+  static const IconData baseballCap = IconData(0xea28, fontFamily: fontFamily);
+  static const IconData cube = IconData(0xe1da, fontFamily: fontFamily);
+  static const IconData truck = IconData(0xe4b4, fontFamily: fontFamily);
+  static const IconData cookingPot = IconData(0xe764, fontFamily: fontFamily);
+  static const IconData identificationCard = IconData(
+    0xe2c8,
+    fontFamily: fontFamily,
+  );
+  static const IconData heartbeat = IconData(0xe2ac, fontFamily: fontFamily);
+  static const IconData megaphone = IconData(0xe324, fontFamily: fontFamily);
+  static const IconData boot = IconData(0xecca, fontFamily: fontFamily);
+  static const IconData info = IconData(0xe2ce, fontFamily: fontFamily);
+
+  // Check-in, profil, kartu
+  static const IconData scan = IconData(0xebb6, fontFamily: fontFamily);
+  static const IconData image = IconData(0xe2ca, fontFamily: fontFamily);
+  static const IconData arrowsClockwise = IconData(
+    0xe094,
+    fontFamily: fontFamily,
+  );
+  static const IconData cards = IconData(0xe0f8, fontFamily: fontFamily);
+  static const IconData calendarCheck = IconData(
+    0xe712,
+    fontFamily: fontFamily,
+  );
 }
